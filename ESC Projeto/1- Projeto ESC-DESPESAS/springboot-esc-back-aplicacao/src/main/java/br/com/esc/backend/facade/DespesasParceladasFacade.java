@@ -89,7 +89,7 @@ public class DespesasParceladasFacade {
         final var despesaRequest = DespesaParceladaDAO.builder()
                 .idDespesaParcelada(request.getIdDespesaParcelada())
                 .dsTituloDespesaParcelada(request.getNomeDespesaParcelada().toUpperCase())
-                .dsMesVigIni(retornaMesToDate(vigenciaInicial).toString())
+                .dsMesVigIni(parserMesToString(retornaMesToDate(vigenciaInicial)))
                 .dsAnoVigIni(retornaAnoToDate(vigenciaInicial).toString())
                 .dsVigenciaFin(convertDateToString_MMYYYY(vigenciaFinal))
                 .nrTotalParcelas(request.getQtdeParcelas())

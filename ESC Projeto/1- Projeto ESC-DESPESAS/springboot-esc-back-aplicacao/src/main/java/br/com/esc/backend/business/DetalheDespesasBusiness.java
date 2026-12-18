@@ -91,7 +91,11 @@ public class DetalheDespesasBusiness {
             BeanUtils.copyProperties(dao, detalhe);
 
             if (this.isProcessarDespesaParceladaAutomatica(detalhe)) {
-                log.info("Geracao de despesa parcelada automatica realizada com sucesso. Detalhe despesa mensal não será gravado por este fluxo.");
+                log.info("Geracao de despesa parcelada automatica realizada com sucesso.");
+
+                this.deleteDetalheDespesasMensais(detalhe.getIdDespesa(), detalhe.getIdDetalheDespesa(), detalhe.getIdOrdem(), detalhe.getIdFuncionario());
+
+                log.info("Excluindo linha adicionada para gerar fluxo despesa parcelada automatica - detalhe despesa mensal - request: {}", detalhe);
                 continue;
             }
 
@@ -244,7 +248,7 @@ public class DetalheDespesasBusiness {
 
         var mesAno = repository.getMesAnoPorID(request.getIdDespesa(), request.getIdFuncionario());
 
-        //Valida se contem divisao na descrição da despesa.
+        //Valida se contem divisao na descrição da despesa. Exemplo: /10x descricao da despesa...
         Pattern divisaoValor = Pattern.compile("^/(\\d+)X\\s*(.*)$");
         Matcher divisor = divisaoValor.matcher(descricao.trim());
 
@@ -281,7 +285,7 @@ public class DetalheDespesasBusiness {
             return true;
         }
 
-        // Valida se contem quantidade de parcelas na descrição da despesa.
+        // Valida se contem quantidade de parcelas na descrição da despesa. Exemplo: 10x descricao da despesa...
         Pattern quantidadeParcelas = Pattern.compile("^(\\d+)X\\s*(.*)$");
         Matcher parcelas = quantidadeParcelas.matcher(descricao.trim());
 
