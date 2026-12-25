@@ -140,6 +140,10 @@ public class LancamentosFinanceirosServices {
     private List<LancamentosMensaisDAO> parserLancamentosMensais(List<LancamentosMensaisDAO> lancamentosMensaisDAOList, BigDecimal receitaMes, String anoReferencia) {
         List<LancamentosMensaisDAO> lancamentosMensaisList = new ArrayList<>();
 
+        if (lancamentosMensaisDAOList.isEmpty()) {
+            return lancamentosMensaisList;
+        }
+
         int mesesProcessados = repository.getQtdeMesesProcessadosAno(anoReferencia, lancamentosMensaisDAOList.get(0).getIdFuncionario());
 
         for (LancamentosMensaisDAO detalhes : lancamentosMensaisDAOList) {
