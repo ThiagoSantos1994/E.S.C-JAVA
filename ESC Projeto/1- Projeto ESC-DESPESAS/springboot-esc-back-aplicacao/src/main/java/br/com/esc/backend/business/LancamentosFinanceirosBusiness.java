@@ -157,4 +157,13 @@ public class LancamentosFinanceirosBusiness {
         repository.deleteDespesasMensaisTemp(idFuncionario);
         repository.deleteDetalheDespesasMensaisTemp(idFuncionario);
     }
+
+    @SneakyThrows
+    public java.util.List<HistoricoSubtotaisDespesaDAO> obterHistoricoSubtotaisDespesa(Integer idDespesa, Integer idDetalheDespesa,
+                                                                                       Integer mesReferencia, Integer anoReferencia,
+                                                                                       Integer idFuncionario) {
+        log.info("Consultando historico de subtotais da despesa - idDespesa={} - idDetalheDespesa={} - mesReferencia={}/{}",
+                idDespesa, idDetalheDespesa, mesReferencia, anoReferencia);
+        return lancamentosServices.obterHistoricoSubtotaisDespesa(idDespesa, idDetalheDespesa, mesReferencia, anoReferencia, idFuncionario);
+    }
 }

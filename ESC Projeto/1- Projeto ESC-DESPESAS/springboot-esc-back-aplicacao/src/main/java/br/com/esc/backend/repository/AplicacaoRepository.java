@@ -418,4 +418,6 @@ public interface AplicacaoRepository {
     void deleteLembrete(Integer idLembrete, Integer idFuncionario);
 
     void desassociarConsolidacaoDespesasMensais(Integer idDespesa, Integer idDetalheDespesa, Integer idFuncionario);
+
+    Boolean existeLancamentoDespesaMes(Integer idDespesa, Integer idDetalheDespesa, Integer idFuncionario);
 }

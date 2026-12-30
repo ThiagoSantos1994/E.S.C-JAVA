@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -452,6 +453,43 @@ public class LancamentosFinanceirosServices {
         return TituloDespesaResponse.builder().
                 despesas(tituloList).
                 build();
+    }
+
+    public List<HistoricoSubtotaisDespesaDAO> obterHistoricoSubtotaisDespesa(Integer idDespesa, Integer idDetalheDespesa,
+                                                                             Integer mesReferencia, Integer anoReferencia,
+                                                                             Integer idFuncionario) {
+        YearMonth referencia = YearMonth.of(anoReferencia, mesReferencia);
+
+        List<HistoricoSubtotaisDespesaDAO> historico = new ArrayList<>();
+
+        // Meses futuros existentes: até 12 meses à frente, do mais distante para o mais próximo.
+        for (int i = 12; i >= 1; i--) {
+            int idDespesaMes = idDespesa + i;
+            if (Boolean.TRUE.equals(repository.existeLancamentoDespesaMes(idDespesaMes, idDetalheDespesa, idFuncionario))) {
+                YearMonth mesAno = referencia.plusMonths(i);
+                BigDecimal valorTotal = repository.getCalculoTotalDespesa(idDespesaMes, idDetalheDespesa, idFuncionario);
+                historico.add(HistoricoSubtotaisDespesaDAO.builder()
+                        .mes(mesAno.getMonthValue())
+                        .ano(mesAno.getYear())
+                        .valorTotalDespesa(valorTotal == null ? BigDecimal.ZERO : valorTotal)
+                        .build());
+            }
+        }
+
+        // Mes pesquisado e os 12 meses anteriores, em ordem decrescente.
+        for (int i = 0; i <= 12; i++) {
+            YearMonth mesAno = referencia.minusMonths(i);
+            int idDespesaMes = idDespesa - i;
+
+            BigDecimal valorTotal = repository.getCalculoTotalDespesa(idDespesaMes, idDetalheDespesa, idFuncionario);
+            historico.add(HistoricoSubtotaisDespesaDAO.builder()
+                    .mes(mesAno.getMonthValue())
+                    .ano(mesAno.getYear())
+                    .valorTotalDespesa(valorTotal == null ? BigDecimal.ZERO : valorTotal)
+                    .build());
+        }
+
+        return historico;
     }
 
     private Boolean isDespesaFixaExistente(DespesasFixasMensaisRequest request) {

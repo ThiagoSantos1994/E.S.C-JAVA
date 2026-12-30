@@ -135,6 +135,17 @@ public class LancamentosFinanceirosController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping(path = "/lancamentosFinanceiros/despesasMensais/historicoSubtotais/consultar", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<HistoricoSubtotaisDespesaDAO>> obterHistoricoSubtotaisDespesasMensais(
+            @RequestParam("idDespesa") Integer idDespesa,
+            @RequestParam("idDetalheDespesa") Integer idDetalheDespesa,
+            @RequestParam("mesReferencia") Integer mesReferencia,
+            @RequestParam("anoReferencia") Integer anoReferencia) {
+        var response = lancamentosFinanceirosBusiness.obterHistoricoSubtotaisDespesa(
+                idDespesa, idDetalheDespesa, mesReferencia, anoReferencia, AuthUtils.getUserId());
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping(path = "/lancamentosFinanceiros/detalheDespesasMensais/consolidacao/associar", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Void> associarDetalheDespesasConsolidacao(
             @RequestParam("idConsolidacao") Integer idConsolidacao,

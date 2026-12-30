@@ -878,4 +878,8 @@ public interface JdbiRepository extends AplicacaoRepository {
     @Override
     @SqlUpdate
     void desassociarConsolidacaoDespesasMensais(Integer idDespesa, Integer idDetalheDespesa, Integer idFuncionario);
+
+    @Override
+    @SqlQuery
+    Boolean existeLancamentoDespesaMes(Integer idDespesa, Integer idDetalheDespesa, Integer idFuncionario);
 }
